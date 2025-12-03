@@ -1,0 +1,28 @@
+// Альтернативная схема для SQLite (для быстрого старта без установки PostgreSQL)
+// SQLite не поддерживает enums, поэтому используются строки
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  firstName     String
+  lastName      String
+  middleName    String?
+  dateOfBirth   DateTime
+  email         String   @unique
+  password      String
+  role          String   @default("USER") // ADMIN или USER
+  status        String   @default("ACTIVE") // ACTIVE или INACTIVE
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("users")
+}
+
